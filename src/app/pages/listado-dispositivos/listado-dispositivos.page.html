@@ -25,8 +25,7 @@
           (ionChange)="cambiarFiltroTipo($event.detail.value)"
         >
           <ion-select-option value="todos">Todos</ion-select-option>
-          <ion-select-option value="PC">PC</ion-select-option>
-          <ion-select-option value="Notebook">Notebook</ion-select-option>
+          <ion-select-option *ngFor="let t of tiposEquipo" [value]="t.nombre">{{ t.nombre }}</ion-select-option>
         </ion-select>
       </ion-col>
       <ion-col size="12" size-md="4" size-lg="4">

@@ -1,0 +1,32 @@
+.usuario-card {
+  margin: 4px;
+
+  &.inactivo {
+    opacity: 0.6;
+  }
+}
+
+.usuario-cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.usuario-nombre {
+  font-weight: bold;
+  margin: 0 0 2px;
+}
+
+.usuario-detalle {
+  font-size: 0.85rem;
+  margin: 0;
+  color: var(--ion-color-medium);
+}
+
+.usuario-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}

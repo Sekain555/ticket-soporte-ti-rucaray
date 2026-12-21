@@ -85,6 +85,14 @@ const routes: Routes = [
         (m) => m.DetalleDispositivoPageModule,
       ),
   },
+  {
+    path: 'panel-admin',
+    canActivate: [AuthGuard],
+    loadChildren: () =>
+      import('./pages/panel-admin/panel-admin.module').then(
+        (m) => m.PanelAdminPageModule,
+      ),
+  },
 ];
 
 @NgModule({

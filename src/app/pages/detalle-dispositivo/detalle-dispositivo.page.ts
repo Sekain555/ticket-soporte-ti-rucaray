@@ -22,16 +22,40 @@ export class DetalleDispositivoPage implements OnInit {
     public permisos: PermissionsService,
   ) {}
 
+  tiposEquipo: string[] = [];
+
   ngOnInit() {
+    this.cargarTiposEquipo();
     const id = this.route.snapshot.paramMap.get('id_dispositivo');
     if (id) {
       this.cargarDispositivo(Number(id));
     }
   }
 
+  // Catálogo activo; si el equipo ya tiene un tipo que no está activo, se conserva como opción
+  cargarTiposEquipo() {
+    this.dispositivoService.listarTiposActivos().subscribe({
+      next: (tipos) => {
+        this.tiposEquipo = (tipos || []).map((t: any) => t.nombre);
+        this.incluirTipoActual();
+      },
+      error: () => this.incluirTipoActual(),
+    });
+  }
+
+  private incluirTipoActual() {
+    const actual = this.dispositivo?.tipo_equipo;
+    if (actual && !this.tiposEquipo.includes(actual)) {
+      this.tiposEquipo = [actual, ...this.tiposEquipo];
+    }
+  }
+
   cargarDispositivo(id: number) {
     this.dispositivoService.obtenerDispositivoPorId(id).subscribe({
-      next: (res) => (this.dispositivo = res),
+      next: (res) => {
+        this.dispositivo = res;
+        this.incluirTipoActual();
+      },
       error: () => this.mostrarToast('No se pudo cargar el dispositivo.', 'danger'),
     });
   }

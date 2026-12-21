@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from 'src/app/services/auth.service';
 import { Router } from '@angular/router';
+import { PermissionsService } from 'src/app/services/permissions.service';
 
 @Component({
   selector: 'app-panel-principal',
@@ -12,7 +13,11 @@ export class PanelPrincipalPage implements OnInit {
   nombreUsuario: string = '';
   mensajeBienvenida: string = '';
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    public permisos: PermissionsService,
+  ) {}
 
   ngOnInit() {
     if (!this.authService.isLoggedIn()) {

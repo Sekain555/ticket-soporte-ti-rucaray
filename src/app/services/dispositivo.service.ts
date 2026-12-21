@@ -57,4 +57,12 @@ export class DispositivoService {
       headers: this.getHeaders(),
     });
   }
+
+  listarTiposActivos(): Observable<any> {
+    const params = new HttpParams().set('solo_activos', 'true');
+    return this.http.get(`${environment.apiBaseUrl}/tipos-dispositivo`, {
+      headers: this.getHeaders(),
+      params,
+    });
+  }
 }

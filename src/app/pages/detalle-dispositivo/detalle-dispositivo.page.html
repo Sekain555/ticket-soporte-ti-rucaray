@@ -120,8 +120,7 @@
                 <ion-row>
                   <ion-col size="12" size-md="6">
                     <ion-select fill="outline" label="Tipo de equipo" labelPlacement="stacked" [(ngModel)]="edicion.tipo_equipo">
-                      <ion-select-option value="PC">PC</ion-select-option>
-                      <ion-select-option value="Notebook">Notebook</ion-select-option>
+                      <ion-select-option *ngFor="let t of tiposEquipo" [value]="t">{{ t }}</ion-select-option>
                     </ion-select>
                   </ion-col>
                   <ion-col size="12" size-md="6">
