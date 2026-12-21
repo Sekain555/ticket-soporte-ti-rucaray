@@ -1,0 +1,55 @@
+<ion-header>
+  <app-header [mostrarBackButton]="true"></app-header>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-text>
+          <h1 class="titulo-pagina">Panel de administración</h1>
+        </ion-text>
+        <p class="subtitulo-pagina">
+          Gestión de usuarios, catálogos y registro de acciones
+        </p>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <div class="switch-pill">
+          <button
+            class="pill-btn"
+            [class.active]="seccionActiva === 'usuarios'"
+            (click)="irA('usuarios')"
+          >
+            Usuarios
+          </button>
+          <button
+            class="pill-btn"
+            [class.active]="seccionActiva === 'sla'"
+            (click)="irA('sla')"
+          >
+            SLA
+          </button>
+          <button
+            class="pill-btn"
+            [class.active]="seccionActiva === 'tipos-dispositivo'"
+            (click)="irA('tipos-dispositivo')"
+          >
+            Dispositivos
+          </button>
+          <button
+            class="pill-btn"
+            [class.active]="seccionActiva === 'auditoria'"
+            (click)="irA('auditoria')"
+          >
+            Auditoría
+          </button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <router-outlet></router-outlet>
+</ion-content>

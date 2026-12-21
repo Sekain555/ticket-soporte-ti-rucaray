@@ -1,5 +1,21 @@
 # 📘 CHANGELOG — Frontend (Ionic / Angular)
 
+## [Unreleased]
+
+### Added
+- Panel de administración (solo admin), accesible desde la tarjeta "Administración" del panel principal.
+- Gestión de usuarios: búsqueda, alta, edición, inhabilitar/reactivar y reset de contraseña.
+- Administración de tipos de problema SLA y de tipos de dispositivo.
+- Vista de auditoría de acciones administrativas con carga paginada.
+
+### Changed
+- El filtro y la edición de tipo de equipo en dispositivos usan el catálogo administrable en lugar de valores fijos.
+
+### Notes
+- Requiere Backend con los endpoints de administración (ver CHANGELOG del backend).
+
+---
+
 ## [1.6.0] — 2026-07-08
 
 ### Added

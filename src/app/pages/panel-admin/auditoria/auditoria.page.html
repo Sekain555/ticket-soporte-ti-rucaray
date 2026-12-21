@@ -1,0 +1,38 @@
+<ion-grid>
+  <ion-row class="ion-align-items-center">
+    <ion-col>
+      <p class="nota">Registro cronológico de las acciones administrativas, de la más reciente a la más antigua.</p>
+    </ion-col>
+    <ion-col size="auto">
+      <ion-button size="small" fill="outline" (click)="cargar(true)" [disabled]="cargando">
+        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+        Actualizar
+      </ion-button>
+    </ion-col>
+  </ion-row>
+
+  <ion-row *ngIf="registros.length === 0 && !cargando">
+    <ion-col class="ion-text-center"><p>Aún no hay acciones registradas.</p></ion-col>
+  </ion-row>
+
+  <ion-row>
+    <ion-col size="12">
+      <ion-card *ngFor="let r of registros" class="registro">
+        <ion-card-content>
+          <p class="accion">{{ etiqueta(r.accion) }}</p>
+          <p class="detalle" *ngIf="r.detalle">{{ r.detalle }}</p>
+          <p class="meta">
+            {{ r.nombre_admin }} {{ r.apellido_admin }} · {{ r.fecha | date: 'dd/MM/yyyy HH:mm' }}
+          </p>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+
+  <ion-row *ngIf="hayMas" class="ion-justify-content-center">
+    <ion-button fill="outline" (click)="cargar()" [disabled]="cargando">
+      <ion-spinner *ngIf="cargando" name="dots"></ion-spinner>
+      <span *ngIf="!cargando">Cargar más</span>
+    </ion-button>
+  </ion-row>
+</ion-grid>
