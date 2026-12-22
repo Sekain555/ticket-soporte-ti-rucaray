@@ -1,0 +1,90 @@
+<ion-header>
+  <app-header [mostrarBackButton]="true"></app-header>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-text>
+          <h1 class="titulo-pagina">{{ esPropio ? 'Mi perfil' : 'Perfil de usuario' }}</h1>
+        </ion-text>
+      </ion-col>
+    </ion-row>
+
+    <ion-row *ngIf="usuario">
+      <ion-col size="12">
+        <ion-card>
+          <ion-card-content class="perfil-datos">
+            <p class="perfil-nombre">{{ nombreCompleto }}</p>
+            <p class="perfil-detalle">{{ usuario.usuario }} · {{ usuario.correo }}</p>
+            <ion-chip color="primary">{{ etiquetaRol(usuario.rol) }}</ion-chip>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <h2>Historial</h2>
+        <p class="nota">
+          Acciones sobre tickets, dispositivos y mantenciones, de la más reciente a la más antigua.
+        </p>
+      </ion-col>
+    </ion-row>
+
+    <!-- Filtros -->
+    <ion-row class="ion-align-items-end">
+      <ion-col size="12" size-md="4">
+        <ion-select
+          fill="outline"
+          label="Tipo de acción"
+          labelPlacement="stacked"
+          placeholder="Todas"
+          [(ngModel)]="filtroAccion"
+        >
+          <ion-select-option value="">Todas</ion-select-option>
+          <ion-select-option *ngFor="let a of acciones" [value]="a.accion">{{ a.etiqueta }}</ion-select-option>
+        </ion-select>
+      </ion-col>
+      <ion-col size="6" size-md="2">
+        <ion-input fill="outline" type="date" label="Desde" labelPlacement="stacked" [(ngModel)]="filtroDesde"></ion-input>
+      </ion-col>
+      <ion-col size="6" size-md="2">
+        <ion-input fill="outline" type="date" label="Hasta" labelPlacement="stacked" [(ngModel)]="filtroHasta"></ion-input>
+      </ion-col>
+      <ion-col size="12" size-md="4">
+        <ion-button (click)="aplicarFiltros()" [disabled]="cargando">Filtrar</ion-button>
+        <ion-button fill="outline" (click)="limpiarFiltros()" [disabled]="cargando">Limpiar</ion-button>
+      </ion-col>
+    </ion-row>
+
+    <ion-row *ngIf="eventos.length === 0 && !cargando">
+      <ion-col class="ion-text-center"><p>No hay acciones que mostrar.</p></ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12">
+        <ion-card *ngFor="let e of eventos" class="evento">
+          <ion-card-content>
+            <p class="accion">{{ e.etiqueta }}</p>
+            <p class="detalle" *ngIf="e.detalle">{{ e.detalle }}</p>
+            <p class="meta">
+              <ng-container *ngIf="rutaEntidad(e) as ruta">
+                <a class="enlace" [routerLink]="ruta">{{ etiquetaEntidad(e) }}</a> ·
+              </ng-container>
+              {{ e.fecha | date: 'dd/MM/yyyy HH:mm' }}
+            </p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+
+    <ion-row *ngIf="hayMas" class="ion-justify-content-center">
+      <ion-button fill="outline" (click)="cargarHistorial()" [disabled]="cargando">
+        <ion-spinner *ngIf="cargando" name="dots"></ion-spinner>
+        <span *ngIf="!cargando">Cargar más</span>
+      </ion-button>
+    </ion-row>
+  </ion-grid>
+</ion-content>

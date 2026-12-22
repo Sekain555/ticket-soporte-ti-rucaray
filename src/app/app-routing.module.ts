@@ -86,6 +86,12 @@ const routes: Routes = [
       ),
   },
   {
+    path: 'perfil',
+    canActivate: [AuthGuard],
+    loadChildren: () =>
+      import('./pages/perfil/perfil.module').then((m) => m.PerfilPageModule),
+  },
+  {
     path: 'panel-admin',
     canActivate: [AuthGuard],
     loadChildren: () =>

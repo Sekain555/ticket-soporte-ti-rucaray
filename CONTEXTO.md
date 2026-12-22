@@ -47,6 +47,7 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 | `/detalle-agenda-mant/:id_mantencion` | `DetalleAgendaMantPage` | ✅ AuthGuard |
 | `/listado-dispositivos` | `ListadoDispositivosPage` | ✅ AuthGuard |
 | `/detalle-dispositivo/:id_dispositivo` | `DetalleDispositivoPage` | ✅ AuthGuard |
+| `/perfil` y `/perfil/:id_usuario` | `PerfilPage` | ✅ AuthGuard (`/perfil/:id` solo para admin; otro rol vuelve a `/perfil`) |
 | `/panel-admin` (+ `/usuarios`, `/sla`, `/tipos-dispositivo`, `/auditoria`) | `PanelAdminPage` | ✅ AuthGuard + rol `admin` (la página redirige si no lo es) |
 
 ---
@@ -73,6 +74,9 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 
 ### AdminService
 - Cliente HTTP del panel admin: usuarios (listar con inactivos, crear, editar, estado, reset de contraseña), catálogo SLA, catálogo de tipos de dispositivo y auditoría
+
+### HistorialService
+- Cliente HTTP del historial de acciones: `listarAcciones()` (catálogo para filtros y etiquetas) y `obtenerHistorial(idUsuario, filtros)` (paginado, con filtro por acción y rango de fechas)
 
 ### PermissionsService
 - Verifica permisos por rol para controlar elementos UI
@@ -135,6 +139,12 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 - Auditoría: lista cronológica con "Cargar más"
 - Los selects de tipo de equipo (filtro del listado y edición de detalle) leen el catálogo activo
 
+### Perfil e historial de acciones
+- "Mi perfil" se abre desde el menú del avatar (ActionSheet del header) y muestra los datos del usuario y su historial
+- Historial: acciones sobre tickets, dispositivos y mantenciones, de la más reciente a la más antigua, con "Cargar más", filtro por tipo de acción y rango de fechas, y enlace a la entidad
+- Un admin abre el perfil de cualquier usuario con "Ver historial" en Panel admin → Usuarios (`/perfil/:id_usuario`)
+- No incluye inicios de sesión ni las acciones de `auditoria_admin` (esas siguen en Panel admin → Auditoría)
+
 ### Inventario de Dispositivos
 - Grilla 6 columnas desktop / 3 móvil con iconos por tipo (PC/Notebook)
 - Filtro por tipo y búsqueda por área
@@ -192,11 +202,11 @@ URL base de la API en `src/environments/environment*.ts` (`apiBaseUrl`; en desar
 - Etiquetar usuarios en comentarios @ (menciones con modal, notificación y email diferenciado)
 - Panel admin: usuarios, catálogos SLA y tipos de dispositivo, auditoría
 - Tipos de equipo dinámicos desde el catálogo en dispositivos
+- Perfil del usuario con historial de acciones (propio y, para admin, de cualquier usuario)
 
 ### BACKLOG (ver Trello para orden completo)
 - Unificación del flujo de acceso a tickets (Hub de Funciones)
 - Funciones completas para "admin"
-- Histórico de acciones del usuario en su perfil
 - Horarios de disponibilidad de soporte
 - En dispositivos considerar programas y sistemas
 - Vista alternativa listado en dispositivos
@@ -226,6 +236,7 @@ URL base de la API en `src/environments/environment*.ts` (`apiBaseUrl`; en desar
 | AuthGuard + AuthInterceptor | Guard bloquea navegación; interceptor expulsa en 401 |
 | Filtrado por período 100% frontend | Sin llamadas extra al backend al navegar entre períodos |
 | Detección de plataforma para fechas | ion-datetime en móvil, input nativo en desktop |
+| Historial en una página `/perfil` única, con id opcional | La misma pantalla sirve al usuario (su historial) y al admin (el de otro); el backend decide quién puede ver qué (403) |
 | Panel admin como módulo lazy con rutas hijas | Cada sección se carga bajo demanda y el acceso es solo para admin (la seguridad real está en el backend) |
 
 ---

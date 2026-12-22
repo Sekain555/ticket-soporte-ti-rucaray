@@ -7,12 +7,14 @@
 - Gestión de usuarios: búsqueda, alta, edición, inhabilitar/reactivar y reset de contraseña.
 - Administración de tipos de problema SLA y de tipos de dispositivo.
 - Vista de auditoría de acciones administrativas con carga paginada.
+- Página "Mi perfil", desde el menú del avatar, con el historial de las acciones del usuario sobre tickets, dispositivos y mantenciones: paginado, con filtro por tipo de acción y fechas.
+- El admin puede ver el historial de cualquier usuario con "Ver historial" en Panel admin → Usuarios.
 
 ### Changed
 - El filtro y la edición de tipo de equipo en dispositivos usan el catálogo administrable en lugar de valores fijos.
 
 ### Notes
-- Requiere Backend con los endpoints de administración (ver CHANGELOG del backend).
+- Requiere Backend con los endpoints de administración y de historial (ver CHANGELOG del backend).
 
 ---
 
