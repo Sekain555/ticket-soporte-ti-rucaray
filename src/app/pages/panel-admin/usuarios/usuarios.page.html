@@ -100,6 +100,7 @@
           </div>
           <div class="usuario-acciones">
             <ion-button size="small" fill="outline" (click)="editarUsuario(u)">Editar</ion-button>
+            <ion-button size="small" fill="outline" [routerLink]="['/perfil', u.id_usuario]">Ver historial</ion-button>
             <ion-button size="small" fill="outline" (click)="resetearPassword(u)">Resetear contraseña</ion-button>
             <ion-button
               *ngIf="u.id_usuario !== miId"
