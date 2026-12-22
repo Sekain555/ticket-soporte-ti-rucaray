@@ -24,6 +24,48 @@
       </ion-col>
     </ion-row>
 
+    <!-- Horario de disponibilidad (solo el propio; soporte y admin) -->
+    <ng-container *ngIf="puedeConfigurarHorario">
+      <ion-row>
+        <ion-col>
+          <h2>Mi horario de disponibilidad</h2>
+          <p class="nota" *ngIf="horarioConfigurado">
+            Cuando te asignan un ticket fuera de este horario, se avisa en el ticket. Puedes usar hasta dos franjas por día.
+          </p>
+          <p class="nota" *ngIf="!horarioConfigurado">
+            Aún no guardaste tu horario: se te considera disponible en todo momento. Ajusta los días y pulsa «Guardar».
+          </p>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col size="12">
+          <ion-card>
+            <ion-card-content>
+              <div class="dia-horario" *ngFor="let d of horario">
+                <ion-toggle [(ngModel)]="d.atiende" (ionChange)="cambiarAtiende(d)">{{ nombresDias[d.dia_semana] }}</ion-toggle>
+                <div class="franjas" *ngIf="d.atiende">
+                  <ion-input fill="outline" type="time" label="Desde" labelPlacement="stacked" [(ngModel)]="d.inicio_1"></ion-input>
+                  <ion-input fill="outline" type="time" label="Hasta" labelPlacement="stacked" [(ngModel)]="d.fin_1"></ion-input>
+                  <ion-input fill="outline" type="time" label="Desde (2ª)" labelPlacement="stacked" [(ngModel)]="d.inicio_2"></ion-input>
+                  <ion-input fill="outline" type="time" label="Hasta (2ª)" labelPlacement="stacked" [(ngModel)]="d.fin_2"></ion-input>
+                </div>
+                <p class="nota" *ngIf="!d.atiende">No atiendes este día</p>
+              </div>
+              <div class="acciones-horario">
+                <ion-button (click)="guardarHorario()" [disabled]="guardandoHorario">
+                  <ion-spinner *ngIf="guardandoHorario" name="dots"></ion-spinner>
+                  <span *ngIf="!guardandoHorario">Guardar</span>
+                </ion-button>
+                <ion-button fill="outline" color="medium" *ngIf="horarioConfigurado" (click)="quitarHorario()">
+                  Quitar horario
+                </ion-button>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ng-container>
+
     <ion-row>
       <ion-col>
         <h2>Historial</h2>

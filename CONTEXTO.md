@@ -78,6 +78,9 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 ### HistorialService
 - Cliente HTTP del historial de acciones: `listarAcciones()` (catálogo para filtros y etiquetas) y `obtenerHistorial(idUsuario, filtros)` (paginado, con filtro por acción y rango de fechas)
 
+### HorarioService
+- Cliente HTTP del horario de disponibilidad: `obtenerMiHorario()`, `guardarMiHorario()`, `quitarMiHorario()`, `obtenerDisponibilidad(idUsuario)` y `textoVuelve()` (texto "vuelve a atender el …")
+
 ### PermissionsService
 - Verifica permisos por rol para controlar elementos UI
 - Roles: `admin`, `soporte`, `usuario`
@@ -144,6 +147,8 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 - Historial: acciones sobre tickets, dispositivos y mantenciones, de la más reciente a la más antigua, con "Cargar más", filtro por tipo de acción y rango de fechas, y enlace a la entidad
 - Un admin abre el perfil de cualquier usuario con "Ver historial" en Panel admin → Usuarios (`/perfil/:id_usuario`)
 - No incluye inicios de sesión ni las acciones de `auditoria_admin` (esas siguen en Panel admin → Auditoría)
+- Solo en el perfil propio de soporte y admin: sección "Mi horario de disponibilidad" (días de la semana con hasta dos franjas; guardar o quitar). Sin horario guardado la persona se considera siempre disponible. Al abrirla por primera vez se propone lunes a viernes 08:00–13:00 y 14:00–18:00, que no se guarda hasta pulsar "Guardar"
+- Detalle del ticket: si el técnico asignado está fuera de su horario (y el ticket no está cerrado) se muestra una advertencia bajo "Técnico asignado" con cuándo vuelve; al asignar (admin o soporte a sí mismo) se pide confirmación si el técnico elegido está fuera de horario. La disponibilidad la calcula el backend (`disponibilidad_asignado`)
 
 ### Inventario de Dispositivos
 - Grilla 6 columnas desktop / 3 móvil con iconos por tipo (PC/Notebook)
@@ -203,6 +208,7 @@ URL base de la API en `src/environments/environment*.ts` (`apiBaseUrl`; en desar
 - Panel admin: usuarios, catálogos SLA y tipos de dispositivo, auditoría
 - Tipos de equipo dinámicos desde el catálogo en dispositivos
 - Perfil del usuario con historial de acciones (propio y, para admin, de cualquier usuario)
+- Horario de disponibilidad de soporte y admin, con advertencia al ver o asignar tickets
 
 ### BACKLOG (ver Trello para orden completo)
 - Unificación del flujo de acceso a tickets (Hub de Funciones)

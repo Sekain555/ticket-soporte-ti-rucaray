@@ -7,6 +7,7 @@ import { PermissionsService } from 'src/app/services/permissions.service';
 declare const html2pdf: any;
 import { UsuarioService } from 'src/app/services/usuario.service';
 import { AuthService } from 'src/app/services/auth.service';
+import { HorarioService } from 'src/app/services/horario.service';
 import { MencionarUsuarioModalComponent } from 'src/app/components/mencionar-usuario-modal/mencionar-usuario-modal.component';
 
 @Component({
@@ -31,6 +32,7 @@ export class DetalleTicketPage implements OnInit {
     private usuarioService: UsuarioService,
     private authService: AuthService,
     private modalCtrl: ModalController,
+    private horarioService: HorarioService,
   ) {}
 
   ngOnInit() {
@@ -404,19 +406,21 @@ export class DetalleTicketPage implements OnInit {
 
     // Soporte solo puede asignarse a sí mismo
     if (rol === 'soporte') {
-      this.ticketService
-        .asignarTicket(this.ticket.id_ticket, idUsuarioActual)
-        .subscribe({
-          next: (res) => {
-            this.ticket = res;
-            this.ticketService
-              .obtenerFeed(this.ticket.id_ticket)
-              .subscribe((f) => (this.feed = f));
-            this.mostrarToast('Ticket asignado correctamente.', 'success');
-          },
-          error: () =>
-            this.mostrarToast('Error al asignar el ticket.', 'danger'),
-        });
+      this.advertirSiFueraDeHorario(idUsuarioActual, 'Estás fuera de tu horario', () => {
+        this.ticketService
+          .asignarTicket(this.ticket.id_ticket, idUsuarioActual)
+          .subscribe({
+            next: (res) => {
+              this.ticket = res;
+              this.ticketService
+                .obtenerFeed(this.ticket.id_ticket)
+                .subscribe((f) => (this.feed = f));
+              this.mostrarToast('Ticket asignado correctamente.', 'success');
+            },
+            error: () =>
+              this.mostrarToast('Error al asignar el ticket.', 'danger'),
+          });
+      });
       return;
     }
 
@@ -446,38 +450,17 @@ export class DetalleTicketPage implements OnInit {
               text: 'Asignar',
               handler: (data) => {
                 const id_asignado = data ?? null;
+                const elegido = usuarios.find((u: any) => u.id_usuario === id_asignado);
+                const nombre = elegido ? `${elegido.nombre} ${elegido.apellido}` : '';
 
-                // Cerrar el alert actual y pedir comentario en uno nuevo
-                this.alertCtrl
-                  .create({
-                    header: 'Comentario (opcional)',
-                    inputs: [
-                      {
-                        name: 'comentario',
-                        type: 'text',
-                        placeholder: 'Ej: Asignado por urgencia...',
-                      },
-                    ],
-                    buttons: [
-                      {
-                        text: 'Omitir',
-                        handler: () => {
-                          this.ejecutarAsignacion(id_asignado, undefined);
-                        },
-                      },
-                      {
-                        text: 'Confirmar',
-                        handler: (d) => {
-                          this.ejecutarAsignacion(
-                            id_asignado,
-                            d.comentario?.trim() || undefined,
-                          );
-                        },
-                      },
-                    ],
-                  })
-                  .then((a) => a.present());
-
+                // Si el técnico está fuera de su horario, avisar antes de confirmar
+                if (id_asignado) {
+                  this.advertirSiFueraDeHorario(id_asignado, `${nombre} está fuera de su horario`, () =>
+                    this.pedirComentarioYAsignar(id_asignado),
+                  );
+                } else {
+                  this.pedirComentarioYAsignar(id_asignado);
+                }
                 return true;
               },
             },
@@ -487,6 +470,76 @@ export class DetalleTicketPage implements OnInit {
       },
       error: () => this.mostrarToast('Error al cargar técnicos.', 'danger'),
     });
+  }
+
+  // Consulta la disponibilidad y, si está fuera de horario, pide confirmación; si no, continúa
+  private advertirSiFueraDeHorario(
+    idUsuario: number,
+    aviso: string,
+    continuar: () => void,
+  ) {
+    this.horarioService.obtenerDisponibilidad(idUsuario).subscribe({
+      next: async (d) => {
+        if (!d.configurado || d.disponible) {
+          continuar();
+          return;
+        }
+        const alerta = await this.alertCtrl.create({
+          header: 'Fuera de horario',
+          message: `${aviso} de disponibilidad: ${this.horarioService.textoVuelve(d.vuelve)}. ¿Asignar de todos modos?`,
+          buttons: [
+            { text: 'Cancelar', role: 'cancel' },
+            { text: 'Asignar', handler: () => continuar() },
+          ],
+        });
+        await alerta.present();
+      },
+      // Si no se puede consultar, no se bloquea la asignación
+      error: () => continuar(),
+    });
+  }
+
+  textoAdvertenciaHorario(): string {
+    const d = this.ticket?.disponibilidad_asignado;
+    return `${this.ticket.nombre_asignado} ${this.ticket.apellido_asignado} está fuera de su horario de disponibilidad: ${this.horarioService.textoVuelve(d?.vuelve ?? null)}.`;
+  }
+
+  get mostrarAdvertenciaHorario(): boolean {
+    const d = this.ticket?.disponibilidad_asignado;
+    return !!d && d.configurado && !d.disponible && this.ticket?.estado !== 'cerrado';
+  }
+
+  // Pide un comentario opcional y ejecuta la asignación
+  private pedirComentarioYAsignar(id_asignado: number | null) {
+    this.alertCtrl
+      .create({
+        header: 'Comentario (opcional)',
+        inputs: [
+          {
+            name: 'comentario',
+            type: 'text',
+            placeholder: 'Ej: Asignado por urgencia...',
+          },
+        ],
+        buttons: [
+          {
+            text: 'Omitir',
+            handler: () => {
+              this.ejecutarAsignacion(id_asignado, undefined);
+            },
+          },
+          {
+            text: 'Confirmar',
+            handler: (d) => {
+              this.ejecutarAsignacion(
+                id_asignado,
+                d.comentario?.trim() || undefined,
+              );
+            },
+          },
+        ],
+      })
+      .then((a) => a.present());
   }
 
   private ejecutarAsignacion(id_asignado: number | null, comentario?: string) {
