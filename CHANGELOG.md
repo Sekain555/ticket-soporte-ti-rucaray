@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- "Mi horario de disponibilidad" en el perfil de soporte y admin: días de la semana con hasta dos franjas por día.
+- Advertencia en el detalle del ticket y al asignarlo cuando el técnico está fuera de su horario, indicando cuándo vuelve a atender.
 - Panel de administración (solo admin), accesible desde la tarjeta "Administración" del panel principal.
 - Gestión de usuarios: búsqueda, alta, edición, inhabilitar/reactivar y reset de contraseña.
 - Administración de tipos de problema SLA y de tipos de dispositivo.
