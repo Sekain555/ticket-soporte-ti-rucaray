@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- Rol directivo, asignable desde Panel admin → Usuarios: ve todos los tickets, mantenciones y dispositivos, sin controles de gestión.
 - "Mi horario de disponibilidad" en el perfil de soporte y admin: días de la semana con hasta dos franjas por día.
 - Advertencia en el detalle del ticket y al asignarlo cuando el técnico está fuera de su horario, indicando cuándo vuelve a atender.
 - Panel de administración (solo admin), accesible desde la tarjeta "Administración" del panel principal.
