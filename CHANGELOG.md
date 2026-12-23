@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+---
+
+## [1.7.0] — 2026-12-23
+
 ### Added
 - Pestaña "Jornada" en el panel de administración, para admin y directivo: turnos de día y de noche, interruptor del turno de noche y feriados.
 - Advertencia al agendar o reprogramar una mantención fuera de jornada.
@@ -19,7 +23,11 @@
 - El estado del SLA de un ticket cuenta solo horas laborables cuando hay jornada configurada.
 - El filtro y la edición de tipo de equipo en dispositivos usan el catálogo administrable en lugar de valores fijos.
 
+### Compatibility
+- Probado con Backend `1.6.0`.
+
 ### Notes
+- Release **Administración**.
 - Requiere Backend con los endpoints de administración y de historial (ver CHANGELOG del backend).
 
 ---
@@ -244,6 +252,7 @@
 
 | Frontend | Backend | Estado | Fecha | Notas |
 |---|---|---|---|---|
+| 1.7.0 | 1.6.0 | ✅ Compatible | 2026-12-23 | Release Administración |
 | 1.6.0 | 1.5.0 | ✅ Compatible | 2026-07-08 | Release Asignación y Colaboración |
 | 1.5.0 | 1.4.0 | ✅ Compatible | 2026-06-18 | Release Gestión y Búsqueda |
 | 1.4.0 | 1.3.0 | ✅ Compatible | 2026-05-10 | Release Mejoras UX y Flujo |
