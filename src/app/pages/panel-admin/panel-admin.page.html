@@ -1,0 +1,66 @@
+<ion-header>
+  <app-header [mostrarBackButton]="true"></app-header>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-text>
+          <h1 class="titulo-pagina">Panel de administración</h1>
+        </ion-text>
+        <p class="subtitulo-pagina">
+          {{ esAdmin ? 'Gestión de usuarios, catálogos, jornada y registro de acciones' : 'Configuración de la jornada laboral' }}
+        </p>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <div class="switch-pill">
+          <button
+            *ngIf="esAdmin"
+            class="pill-btn"
+            [class.active]="seccionActiva === 'usuarios'"
+            (click)="irA('usuarios')"
+          >
+            Usuarios
+          </button>
+          <button
+            *ngIf="esAdmin"
+            class="pill-btn"
+            [class.active]="seccionActiva === 'sla'"
+            (click)="irA('sla')"
+          >
+            SLA
+          </button>
+          <button
+            *ngIf="esAdmin"
+            class="pill-btn"
+            [class.active]="seccionActiva === 'tipos-dispositivo'"
+            (click)="irA('tipos-dispositivo')"
+          >
+            Dispositivos
+          </button>
+          <button
+            *ngIf="esAdmin"
+            class="pill-btn"
+            [class.active]="seccionActiva === 'auditoria'"
+            (click)="irA('auditoria')"
+          >
+            Auditoría
+          </button>
+          <button
+            class="pill-btn"
+            [class.active]="seccionActiva === 'jornada'"
+            (click)="irA('jornada')"
+          >
+            Jornada
+          </button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <router-outlet></router-outlet>
+</ion-content>

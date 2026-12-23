@@ -1,5 +1,29 @@
 # 📘 CHANGELOG — Frontend (Ionic / Angular)
 
+## [Unreleased]
+
+### Added
+- Pestaña "Jornada" en el panel de administración, para admin y directivo: turnos de día y de noche, interruptor del turno de noche y feriados.
+- Advertencia al agendar o reprogramar una mantención fuera de jornada.
+- Rol directivo, asignable desde Panel admin → Usuarios: ve todos los tickets, mantenciones y dispositivos, sin controles de gestión.
+- "Mi horario de disponibilidad" en el perfil de soporte y admin: días de la semana con hasta dos franjas por día.
+- Advertencia en el detalle del ticket y al asignarlo cuando el técnico está fuera de su horario, indicando cuándo vuelve a atender.
+- Panel de administración (solo admin), accesible desde la tarjeta "Administración" del panel principal.
+- Gestión de usuarios: búsqueda, alta, edición, inhabilitar/reactivar y reset de contraseña.
+- Administración de tipos de problema SLA y de tipos de dispositivo.
+- Vista de auditoría de acciones administrativas con carga paginada.
+- Página "Mi perfil", desde el menú del avatar, con el historial de las acciones del usuario sobre tickets, dispositivos y mantenciones: paginado, con filtro por tipo de acción y fechas.
+- El admin puede ver el historial de cualquier usuario con "Ver historial" en Panel admin → Usuarios.
+
+### Changed
+- El estado del SLA de un ticket cuenta solo horas laborables cuando hay jornada configurada.
+- El filtro y la edición de tipo de equipo en dispositivos usan el catálogo administrable en lugar de valores fijos.
+
+### Notes
+- Requiere Backend con los endpoints de administración y de historial (ver CHANGELOG del backend).
+
+---
+
 ## [1.6.0] — 2026-07-08
 
 ### Added

@@ -10,6 +10,15 @@ export class PermissionsService {
     return localStorage.getItem('rol') || '';
   }
 
+  canAccessAdminPanel(): boolean {
+    return this.getRole() === 'admin';
+  }
+
+  canConfigureJornada(): boolean {
+    const rol = this.getRole();
+    return rol === 'admin' || rol === 'directivo';
+  }
+
   canEditTickets(): boolean {
     const rol = this.getRole();
     return rol === 'admin' || rol === 'soporte';

@@ -1,0 +1,6 @@
+.nota { font-size: 0.85rem; color: var(--ion-color-medium); margin: 0; }
+.inactivo { opacity: 0.6; }
+.fila { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.titulo { font-weight: bold; margin: 0 0 2px; }
+.detalle { font-size: 0.85rem; margin: 0; color: var(--ion-color-medium); }
+.acciones { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }

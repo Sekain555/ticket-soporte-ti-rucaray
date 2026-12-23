@@ -85,6 +85,20 @@ const routes: Routes = [
         (m) => m.DetalleDispositivoPageModule,
       ),
   },
+  {
+    path: 'perfil',
+    canActivate: [AuthGuard],
+    loadChildren: () =>
+      import('./pages/perfil/perfil.module').then((m) => m.PerfilPageModule),
+  },
+  {
+    path: 'panel-admin',
+    canActivate: [AuthGuard],
+    loadChildren: () =>
+      import('./pages/panel-admin/panel-admin.module').then(
+        (m) => m.PanelAdminPageModule,
+      ),
+  },
 ];
 
 @NgModule({

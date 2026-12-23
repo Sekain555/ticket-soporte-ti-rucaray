@@ -13,8 +13,8 @@
 | angular-calendar | Latest | Vista calendario en Agenda de Mantenciones |
 | date-fns | Latest | Utilidades de fecha requeridas por angular-calendar |
 
-**Versión actual:** `1.4.0`
-**Compatibilidad backend:** `1.3.0`
+**Versión actual:** `1.6.0` (el panel admin queda en `[Unreleased]` del CHANGELOG)
+**Compatibilidad backend:** `1.5.0`
 
 ---
 
@@ -47,6 +47,8 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 | `/detalle-agenda-mant/:id_mantencion` | `DetalleAgendaMantPage` | ✅ AuthGuard |
 | `/listado-dispositivos` | `ListadoDispositivosPage` | ✅ AuthGuard |
 | `/detalle-dispositivo/:id_dispositivo` | `DetalleDispositivoPage` | ✅ AuthGuard |
+| `/perfil` y `/perfil/:id_usuario` | `PerfilPage` | ✅ AuthGuard (`/perfil/:id` solo para admin; otro rol vuelve a `/perfil`) |
+| `/panel-admin` (+ `/usuarios`, `/sla`, `/tipos-dispositivo`, `/auditoria`) | `PanelAdminPage` | ✅ AuthGuard + rol `admin` (la página redirige si no lo es) |
 
 ---
 
@@ -70,9 +72,22 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 - CRUD de dispositivos informáticos vía HTTP
 - Métodos: `listarDispositivos()`, `obtenerDispositivoPorId()`, `crearDispositivo()`, `actualizarDispositivo()`
 
+### AdminService
+- Cliente HTTP del panel admin: usuarios (listar con inactivos, crear, editar, estado, reset de contraseña), catálogo SLA, catálogo de tipos de dispositivo y auditoría
+
+### HistorialService
+- Cliente HTTP del historial de acciones: `listarAcciones()` (catálogo para filtros y etiquetas) y `obtenerHistorial(idUsuario, filtros)` (paginado, con filtro por acción y rango de fechas)
+
+### HorarioService
+- Cliente HTTP del horario de disponibilidad: `obtenerMiHorario()`, `guardarMiHorario()`, `quitarMiHorario()`, `obtenerDisponibilidad(idUsuario)` y `textoVuelve()` (texto "vuelve a atender el …")
+
+### JornadaService
+- Cliente HTTP de la jornada laboral: `obtener()`, `guardar()`, `cambiarTurnoNoche()`, feriados y `confirmarFueraDeJornada()` (advertencia al agendar o reprogramar)
+
 ### PermissionsService
 - Verifica permisos por rol para controlar elementos UI
 - Roles: `admin`, `soporte`, `usuario`
+- Incluye `canAccessAdminPanel()` (solo admin). La matriz completa rol × acción vive en el CONTEXTO del backend y es la fuente de verdad: la UI solo oculta controles, el backend decide
 - Lee rol desde `localStorage` dinámicamente
 
 ### AuthGuard
@@ -122,6 +137,25 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 - Switch Lista/Calendario con botones pill personalizados
 - Detalle con feed, formulario de reprogramación inline, acciones por rol
 
+### Panel de administración (solo admin)
+- Acceso desde la tarjeta "Administración" del panel principal
+- Pestañas pill: Usuarios, SLA, Dispositivos (catálogo de tipos), Auditoría
+- Usuarios: listado con inactivos, búsqueda, alta/edición, inhabilitar/reactivar y reset de contraseña. No permite inhabilitarse ni cambiarse el rol a sí mismo
+- SLA y Dispositivos: alta, edición y activar/desactivar
+- Auditoría: lista cronológica con "Cargar más"
+- Los selects de tipo de equipo (filtro del listado y edición de detalle) leen el catálogo activo
+
+- Pestaña "Jornada" (`/panel-admin/jornada`): admin y directivo. El directivo ve solo esta pestaña. Sin jornada guardada se propone lunes a viernes 08:00–18:00, que no se aplica hasta pulsar "Guardar"
+- El estado del SLA usa `sla_porcentaje_usado` (horas laborables) cuando el backend lo envía
+
+### Perfil e historial de acciones
+- "Mi perfil" se abre desde el menú del avatar (ActionSheet del header) y muestra los datos del usuario y su historial
+- Historial: acciones sobre tickets, dispositivos y mantenciones, de la más reciente a la más antigua, con "Cargar más", filtro por tipo de acción y rango de fechas, y enlace a la entidad
+- Un admin abre el perfil de cualquier usuario con "Ver historial" en Panel admin → Usuarios (`/perfil/:id_usuario`)
+- No incluye inicios de sesión ni las acciones de `auditoria_admin` (esas siguen en Panel admin → Auditoría)
+- Solo en el perfil propio de soporte y admin: sección "Mi horario de disponibilidad" (días de la semana con hasta dos franjas; guardar o quitar). Sin horario guardado la persona se considera siempre disponible. Al abrirla por primera vez se propone lunes a viernes 08:00–13:00 y 14:00–18:00, que no se guarda hasta pulsar "Guardar"
+- Detalle del ticket: si el técnico asignado está fuera de su horario (y el ticket no está cerrado) se muestra una advertencia bajo "Técnico asignado" con cuándo vuelve; al asignar (admin o soporte a sí mismo) se pide confirmación si el técnico elegido está fuera de horario. La disponibilidad la calcula el backend (`disponibilidad_asignado`)
+
 ### Inventario de Dispositivos
 - Grilla 6 columnas desktop / 3 móvil con iconos por tipo (PC/Notebook)
 - Filtro por tipo y búsqueda por área
@@ -142,10 +176,7 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 
 ## Conexión con backend
 
-URL base de la API (hardcodeada — pendiente mover a `environments/*.ts`):
-```
-http://127.0.0.1:8000
-```
+URL base de la API en `src/environments/environment*.ts` (`apiBaseUrl`; en desarrollo `http://127.0.0.1:8000`). Los servicios la consumen desde `environment`.
 
 ---
 
@@ -180,11 +211,15 @@ http://127.0.0.1:8000
 - Función de asignación de tickets con control por rol
 - Notificaciones in-app (polling + BD + campana + badge + popover + sonido)
 - Etiquetar usuarios en comentarios @ (menciones con modal, notificación y email diferenciado)
+- Panel admin: usuarios, catálogos SLA y tipos de dispositivo, auditoría
+- Tipos de equipo dinámicos desde el catálogo en dispositivos
+- Perfil del usuario con historial de acciones (propio y, para admin, de cualquier usuario)
+- Horario de disponibilidad de soporte y admin, con advertencia al ver o asignar tickets
+- Rol `directivo` (consulta y participación): sin controles de gestión; "Editar ticket" solo en los propios abiertos y comentario en mantenciones solo en las propias. La restricción real está en el backend
 
 ### BACKLOG (ver Trello para orden completo)
 - Unificación del flujo de acceso a tickets (Hub de Funciones)
 - Funciones completas para "admin"
-- Histórico de acciones del usuario en su perfil
 - Horarios de disponibilidad de soporte
 - En dispositivos considerar programas y sistemas
 - Vista alternativa listado en dispositivos
@@ -196,7 +231,8 @@ http://127.0.0.1:8000
 
 ## Pendientes técnicos conocidos
 
-- URL base del backend hardcodeada — pendiente mover a `environments/*.ts`
+- Verificar en Trello si la card "Mover URL base del backend a environments" sigue vigente: la URL ya se lee desde `environments`
+- `environment.prod.ts` debe apuntar a la URL real del backend antes de un build de producción
 - PWA operativa pendiente de activación formal en producción
 
 ---
@@ -213,6 +249,8 @@ http://127.0.0.1:8000
 | AuthGuard + AuthInterceptor | Guard bloquea navegación; interceptor expulsa en 401 |
 | Filtrado por período 100% frontend | Sin llamadas extra al backend al navegar entre períodos |
 | Detección de plataforma para fechas | ion-datetime en móvil, input nativo en desktop |
+| Historial en una página `/perfil` única, con id opcional | La misma pantalla sirve al usuario (su historial) y al admin (el de otro); el backend decide quién puede ver qué (403) |
+| Panel admin como módulo lazy con rutas hijas | Cada sección se carga bajo demanda y el acceso es solo para admin (la seguridad real está en el backend) |
 
 ---
 

@@ -50,6 +50,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
       header: 'Opciones de usuario',
       buttons: [
         {
+          text: 'Mi perfil',
+          icon: 'person-outline',
+          handler: () => this.router.navigate(['/perfil']),
+        },
+        {
           text: 'Cerrar sesión',
           icon: 'log-out-outline',
           handler: () => this.cerrarSesion(),

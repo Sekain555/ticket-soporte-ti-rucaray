@@ -6,7 +6,9 @@ import {
   ModalController,
 } from '@ionic/angular';
 import { MantencionService } from 'src/app/services/mantencion.service';
+import { JornadaService } from 'src/app/services/jornada.service';
 import { PermissionsService } from 'src/app/services/permissions.service';
+import { AuthService } from 'src/app/services/auth.service';
 import { Platform } from '@ionic/angular';
 import { MencionarUsuarioModalComponent } from 'src/app/components/mencionar-usuario-modal/mencionar-usuario-modal.component';
 
@@ -37,8 +39,19 @@ export class DetalleAgendaMantPage implements OnInit {
     public permisos: PermissionsService,
     private platform: Platform,
     private modalCtrl: ModalController,
+    private authService: AuthService,
+    private jornadaService: JornadaService,
   ) {
     this.esMobil = this.platform.is('mobile') || this.platform.is('capacitor');
+  }
+
+  // El directivo consulta las mantenciones ajenas, pero solo comenta en las propias
+  get puedeComentar(): boolean {
+    if (this.authService.getRol() !== 'directivo') return true;
+    return (
+      this.mantencion?.id_usuario_solicitante ===
+      Number(this.authService.getIdUsuario())
+    );
   }
 
   ngOnInit() {
@@ -96,7 +109,7 @@ export class DetalleAgendaMantPage implements OnInit {
     this.mostrarFormReprogramar = false;
   }
 
-  confirmarReprogramacion() {
+  async confirmarReprogramacion() {
     if (!this.nuevaFecha || !this.nuevaHoraInicio || !this.nuevaHoraFin) {
       this.mostrarToast(
         'Debes completar fecha, hora inicio y hora término.',
@@ -108,6 +121,11 @@ export class DetalleAgendaMantPage implements OnInit {
     const fechaFmt = this.formatearFechaInput(this.nuevaFecha);
     const horaInicioFmt = this.formatearHoraInput(this.nuevaHoraInicio);
     const horaFinFmt = this.formatearHoraInput(this.nuevaHoraFin);
+
+    const continuar = await this.jornadaService.confirmarFueraDeJornada(
+      fechaFmt, horaInicioFmt, horaFinFmt, 'Reprogramar igual',
+    );
+    if (!continuar) return;
 
     this.mantencionService
       .reprogramarMantencion(

@@ -1,0 +1,14 @@
+.perfil-datos p { margin: 0 0 2px; }
+.perfil-nombre { font-weight: bold; font-size: 1.1rem; }
+.perfil-detalle { font-size: 0.85rem; color: var(--ion-color-medium); }
+.nota { font-size: 0.85rem; color: var(--ion-color-medium); margin: 0; }
+.evento { margin: 4px 0; }
+.evento .accion { font-weight: bold; margin: 0 0 2px; }
+.evento .detalle { margin: 0 0 2px; }
+.evento .meta { font-size: 0.8rem; margin: 0; color: var(--ion-color-medium); }
+.evento .enlace { cursor: pointer; color: var(--ion-color-primary); text-decoration: underline; }
+
+.dia-horario { padding: 8px 0; border-bottom: 1px solid var(--ion-color-light-shade); }
+.dia-horario:last-of-type { border-bottom: none; }
+.franjas { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 8px; }
+.acciones-horario { margin-top: 12px; }

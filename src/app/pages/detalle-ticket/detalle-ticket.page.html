@@ -80,6 +80,10 @@
                 <ion-col>
                   <strong class="ion-display-block">TÉCNICO ASIGNADO</strong>
                   <p>{{ ticket?.nombre_asignado ? (ticket.nombre_asignado + ' ' + ticket.apellido_asignado) : 'Sin asignar' }}</p>
+                  <ion-note color="warning" class="advertencia-horario" *ngIf="mostrarAdvertenciaHorario">
+                    <ion-icon name="time-outline"></ion-icon>
+                    {{ textoAdvertenciaHorario() }}
+                  </ion-note>
                 </ion-col>
               </ion-row>
             </ion-grid>
@@ -179,7 +183,7 @@
           <ion-card-content>
             <ion-button
               expand="block"
-              *ngIf="permisos.canEditTickets() || ticket?.estado === 'abierto'"
+              *ngIf="puedeEditar()"
               (click)="abrirEdicion()"
             >
               EDITAR TICKET

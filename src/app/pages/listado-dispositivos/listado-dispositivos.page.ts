@@ -14,6 +14,7 @@ export class ListadoDispositivosPage implements OnInit {
   filtroTipo: string = 'todos';
   busquedaArea: string = '';
   ordenamiento: string = 'nombre_asc';
+  tiposEquipo: any[] = [];
 
   constructor(
     private dispositivoService: DispositivoService,
@@ -21,7 +22,15 @@ export class ListadoDispositivosPage implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.cargarTiposEquipo();
     this.cargarDispositivos();
+  }
+
+  cargarTiposEquipo() {
+    this.dispositivoService.listarTiposActivos().subscribe({
+      next: (tipos) => (this.tiposEquipo = tipos || []),
+      error: () => (this.tiposEquipo = []),
+    });
   }
 
   ionViewWillEnter() {
