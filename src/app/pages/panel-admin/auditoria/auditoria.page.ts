@@ -21,6 +21,10 @@ export class AuditoriaPage implements OnInit {
     editar_tipo_sla: 'Editó un tipo de SLA',
     crear_tipo_dispositivo: 'Creó un tipo de dispositivo',
     editar_tipo_dispositivo: 'Editó un tipo de dispositivo',
+    editar_jornada: 'Editó la jornada laboral',
+    cambiar_turno_noche: 'Cambió el turno de noche',
+    agregar_feriado: 'Agregó un feriado',
+    quitar_feriado: 'Quitó un feriado',
   };
 
   registros: any[] = [];

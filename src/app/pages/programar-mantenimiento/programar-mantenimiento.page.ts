@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { Platform } from '@ionic/angular';
 import { ToastController } from '@ionic/angular';
 import { MantencionService } from 'src/app/services/mantencion.service';
+import { JornadaService } from 'src/app/services/jornada.service';
 
 @Component({
   selector: 'app-programar-mantenimiento',
@@ -24,11 +25,12 @@ export class ProgramarMantenimientoPage {
     private toastCtrl: ToastController,
     private router: Router,
     private platform: Platform,
+    private jornadaService: JornadaService,
   ) {
     this.esMobil = this.platform.is('mobile') || this.platform.is('capacitor');
   }
 
-  programarMantencion() {
+  async programarMantencion() {
     if (!this.titulo.trim()) {
       this.mostrarToast('El título es obligatorio.', 'warning');
       return;
@@ -45,6 +47,11 @@ export class ProgramarMantenimientoPage {
     const horaInicioFmt = this.formatearHora(this.horaInicio);
     const horaFinFmt = this.formatearHora(this.horaFin);
     const fechaFmt = this.formatearFecha(this.fechaPropuesta);
+
+    const continuar = await this.jornadaService.confirmarFueraDeJornada(
+      fechaFmt, horaInicioFmt, horaFinFmt, 'Agendar igual',
+    );
+    if (!continuar) return;
 
     this.mantencionService.crearMantencion(
       this.titulo.trim(),

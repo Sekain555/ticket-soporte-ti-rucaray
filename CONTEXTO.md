@@ -81,6 +81,9 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 ### HorarioService
 - Cliente HTTP del horario de disponibilidad: `obtenerMiHorario()`, `guardarMiHorario()`, `quitarMiHorario()`, `obtenerDisponibilidad(idUsuario)` y `textoVuelve()` (texto "vuelve a atender el …")
 
+### JornadaService
+- Cliente HTTP de la jornada laboral: `obtener()`, `guardar()`, `cambiarTurnoNoche()`, feriados y `confirmarFueraDeJornada()` (advertencia al agendar o reprogramar)
+
 ### PermissionsService
 - Verifica permisos por rol para controlar elementos UI
 - Roles: `admin`, `soporte`, `usuario`
@@ -141,6 +144,9 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 - SLA y Dispositivos: alta, edición y activar/desactivar
 - Auditoría: lista cronológica con "Cargar más"
 - Los selects de tipo de equipo (filtro del listado y edición de detalle) leen el catálogo activo
+
+- Pestaña "Jornada" (`/panel-admin/jornada`): admin y directivo. El directivo ve solo esta pestaña. Sin jornada guardada se propone lunes a viernes 08:00–18:00, que no se aplica hasta pulsar "Guardar"
+- El estado del SLA usa `sla_porcentaje_usado` (horas laborables) cuando el backend lo envía
 
 ### Perfil e historial de acciones
 - "Mi perfil" se abre desde el menú del avatar (ActionSheet del header) y muestra los datos del usuario y su historial

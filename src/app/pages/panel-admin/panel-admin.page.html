@@ -10,7 +10,7 @@
           <h1 class="titulo-pagina">Panel de administración</h1>
         </ion-text>
         <p class="subtitulo-pagina">
-          Gestión de usuarios, catálogos y registro de acciones
+          {{ esAdmin ? 'Gestión de usuarios, catálogos, jornada y registro de acciones' : 'Configuración de la jornada laboral' }}
         </p>
       </ion-col>
     </ion-row>
@@ -19,6 +19,7 @@
       <ion-col>
         <div class="switch-pill">
           <button
+            *ngIf="esAdmin"
             class="pill-btn"
             [class.active]="seccionActiva === 'usuarios'"
             (click)="irA('usuarios')"
@@ -26,6 +27,7 @@
             Usuarios
           </button>
           <button
+            *ngIf="esAdmin"
             class="pill-btn"
             [class.active]="seccionActiva === 'sla'"
             (click)="irA('sla')"
@@ -33,6 +35,7 @@
             SLA
           </button>
           <button
+            *ngIf="esAdmin"
             class="pill-btn"
             [class.active]="seccionActiva === 'tipos-dispositivo'"
             (click)="irA('tipos-dispositivo')"
@@ -40,11 +43,19 @@
             Dispositivos
           </button>
           <button
+            *ngIf="esAdmin"
             class="pill-btn"
             [class.active]="seccionActiva === 'auditoria'"
             (click)="irA('auditoria')"
           >
             Auditoría
+          </button>
+          <button
+            class="pill-btn"
+            [class.active]="seccionActiva === 'jornada'"
+            (click)="irA('jornada')"
+          >
+            Jornada
           </button>
         </div>
       </ion-col>

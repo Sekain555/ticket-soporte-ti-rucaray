@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- Pestaña "Jornada" en el panel de administración, para admin y directivo: turnos de día y de noche, interruptor del turno de noche y feriados.
+- Advertencia al agendar o reprogramar una mantención fuera de jornada.
 - Rol directivo, asignable desde Panel admin → Usuarios: ve todos los tickets, mantenciones y dispositivos, sin controles de gestión.
 - "Mi horario de disponibilidad" en el perfil de soporte y admin: días de la semana con hasta dos franjas por día.
 - Advertencia en el detalle del ticket y al asignarlo cuando el técnico está fuera de su horario, indicando cuándo vuelve a atender.
@@ -14,6 +16,7 @@
 - El admin puede ver el historial de cualquier usuario con "Ver historial" en Panel admin → Usuarios.
 
 ### Changed
+- El estado del SLA de un ticket cuenta solo horas laborables cuando hay jornada configurada.
 - El filtro y la edición de tipo de equipo en dispositivos usan el catálogo administrable en lugar de valores fijos.
 
 ### Notes

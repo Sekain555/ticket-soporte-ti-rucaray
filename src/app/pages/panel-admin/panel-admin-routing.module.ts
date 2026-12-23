@@ -28,6 +28,11 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'jornada',
+        loadChildren: () =>
+          import('./jornada/jornada.module').then((m) => m.JornadaPageModule),
+      },
+      {
         path: 'auditoria',
         loadChildren: () =>
           import('./auditoria/auditoria.module').then(
