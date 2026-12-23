@@ -288,7 +288,11 @@ export class DetalleTicketPage implements OnInit {
 
   puedeEditar(): boolean {
     if (this.permisos.canEditTickets()) return true;
-    return this.ticket?.estado === 'abierto';
+    // Sin permisos de gestión solo se edita un ticket propio y abierto
+    return (
+      this.ticket?.estado === 'abierto' &&
+      this.ticket?.id_usuario === Number(this.authService.getIdUsuario())
+    );
   }
 
   descargarPDF() {

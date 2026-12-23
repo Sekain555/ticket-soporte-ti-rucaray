@@ -7,6 +7,7 @@ import {
 } from '@ionic/angular';
 import { MantencionService } from 'src/app/services/mantencion.service';
 import { PermissionsService } from 'src/app/services/permissions.service';
+import { AuthService } from 'src/app/services/auth.service';
 import { Platform } from '@ionic/angular';
 import { MencionarUsuarioModalComponent } from 'src/app/components/mencionar-usuario-modal/mencionar-usuario-modal.component';
 
@@ -37,8 +38,18 @@ export class DetalleAgendaMantPage implements OnInit {
     public permisos: PermissionsService,
     private platform: Platform,
     private modalCtrl: ModalController,
+    private authService: AuthService,
   ) {
     this.esMobil = this.platform.is('mobile') || this.platform.is('capacitor');
+  }
+
+  // El directivo consulta las mantenciones ajenas, pero solo comenta en las propias
+  get puedeComentar(): boolean {
+    if (this.authService.getRol() !== 'directivo') return true;
+    return (
+      this.mantencion?.id_usuario_solicitante ===
+      Number(this.authService.getIdUsuario())
+    );
   }
 
   ngOnInit() {

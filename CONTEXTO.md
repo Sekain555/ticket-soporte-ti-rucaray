@@ -209,6 +209,7 @@ URL base de la API en `src/environments/environment*.ts` (`apiBaseUrl`; en desar
 - Tipos de equipo dinámicos desde el catálogo en dispositivos
 - Perfil del usuario con historial de acciones (propio y, para admin, de cualquier usuario)
 - Horario de disponibilidad de soporte y admin, con advertencia al ver o asignar tickets
+- Rol `directivo` (consulta y participación): sin controles de gestión; "Editar ticket" solo en los propios abiertos y comentario en mantenciones solo en las propias. La restricción real está en el backend
 
 ### BACKLOG (ver Trello para orden completo)
 - Unificación del flujo de acceso a tickets (Hub de Funciones)

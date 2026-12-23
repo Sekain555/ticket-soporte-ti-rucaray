@@ -183,7 +183,7 @@
           <ion-card-content>
             <ion-button
               expand="block"
-              *ngIf="permisos.canEditTickets() || ticket?.estado === 'abierto'"
+              *ngIf="puedeEditar()"
               (click)="abrirEdicion()"
             >
               EDITAR TICKET

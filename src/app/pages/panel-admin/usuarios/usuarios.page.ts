@@ -10,7 +10,7 @@ import { AuthService } from 'src/app/services/auth.service';
   standalone: false,
 })
 export class UsuariosPage implements OnInit {
-  readonly roles = ['admin', 'soporte', 'usuario_rucaray'];
+  readonly roles = ['admin', 'soporte', 'directivo', 'usuario_rucaray'];
 
   usuarios: any[] = [];
   busqueda: string = '';
