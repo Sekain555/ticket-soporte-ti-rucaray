@@ -1,0 +1,7 @@
+.nota { font-size: 0.85rem; color: var(--ion-color-medium); margin: 0; }
+.dia-turno { padding: 6px 0; }
+.franja { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.franja ion-input { flex: 1 1 120px; }
+.feriado { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; }
+.feriado.inactivo .titulo { text-decoration: line-through; }
+.titulo { font-weight: bold; margin: 0; text-transform: capitalize; }

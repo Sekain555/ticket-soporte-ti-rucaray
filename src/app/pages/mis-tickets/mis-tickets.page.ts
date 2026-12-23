@@ -112,11 +112,13 @@ export class MisTicketsPage implements OnInit {
     const tiempoTotal = fechaLimite - fechaCreacion;
     const tiempoTranscurrido = ahora - fechaCreacion;
 
-    if (tiempoTranscurrido >= tiempoTotal) {
+    // En jornada laboral el avance lo calcula el servidor
+    const porcentajeUsado: number =
+      ticket.sla_porcentaje_usado ?? tiempoTranscurrido / tiempoTotal;
+
+    if (porcentajeUsado >= 1) {
       return { color: 'danger', icono: 'alert-circle', label: 'Vencido' };
     }
-
-    const porcentajeUsado = tiempoTranscurrido / tiempoTotal;
     if (porcentajeUsado > 0.5) {
       return { color: 'warning', icono: 'time', label: 'Próximo a vencer' };
     }

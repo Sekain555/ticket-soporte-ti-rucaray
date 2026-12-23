@@ -110,19 +110,19 @@
         </ion-card>
       </ion-col>
 
-      <!--Tarjeta V — Panel de administración (solo admin)-->
-      <ion-col size="12" size-md="6" size-lg="4" *ngIf="permisos.canAccessAdminPanel()">
+      <!--Tarjeta V — Panel de administración (admin; directivo solo la jornada)-->
+      <ion-col size="12" size-md="6" size-lg="4" *ngIf="permisos.canConfigureJornada()">
         <ion-card class="card-accion">
           <ion-item
             button
             detail="false"
-            routerLink="/panel-admin"
+            [routerLink]="permisos.canAccessAdminPanel() ? '/panel-admin' : '/panel-admin/jornada'"
             lines="none"
           >
             <ion-card-header class="ion-text-center">
               <ion-card-title>ADMINISTRACIÓN</ion-card-title>
               <ion-card-subtitle>
-                Presiona aquí para gestionar usuarios, catálogos y auditoría
+                {{ permisos.canAccessAdminPanel() ? 'Presiona aquí para gestionar usuarios, catálogos, jornada y auditoría' : 'Presiona aquí para configurar la jornada laboral' }}
               </ion-card-subtitle>
             </ion-card-header>
             <ion-icon class="icono-admin" name="settings-outline"></ion-icon>
