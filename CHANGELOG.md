@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+- La aplicación usa los colores de Rucaray en modo claro y oscuro: barra superior azul marino, botones, estados y avisos con la paleta del logo, fondos azulados en modo oscuro y el reporte descargable de tickets en el mismo azul.
+
+### Fixed
+- El calendario de mantenciones se ve claro cuando el dispositivo está en modo claro.
+
 ---
 
 ## [1.7.0] — 2026-12-23

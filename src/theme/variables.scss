@@ -1,2 +1,218 @@
-// For information on how to create your own theme, please see:
-// http://ionicframework.com/docs/theming/
+// Tema Rucaray (colores del logo), transversal a los sistemas de Rucaray.
+// `:root body` da prioridad sobre los valores que Ionic define en la raíz.
+@use "sass:color";
+@use "sass:map";
+
+$azul: #0a1e5a;
+
+// base: relleno · contraste: texto sobre el relleno · shade: texto de chips y estado presionado
+$claro: (
+  primary: (base: #0a1e5a, contraste: #ffffff, shade: #061440, tint: #233572),
+  success: (base: #157a3b, contraste: #ffffff, shade: #106330, tint: #2c874f),
+  warning: (base: #f8d80a, contraste: #1a1a1a, shade: #dabe09, tint: #f9dc23),
+  danger: (base: #c62828, contraste: #ffffff, shade: #9c1f1f, tint: #cc3e3e),
+);
+
+$oscuro: (
+  primary: (base: #4c6cd6, contraste: #ffffff, shade: #435fbc, tint: #5e7bda),
+  success: (base: #4cc27a, contraste: #0f1324, shade: #43ab6b, tint: #5ec887),
+  warning: (base: #f8d80a, contraste: #1a1a1a, shade: #dabe09, tint: #f9dc23),
+  danger: (base: #f27474, contraste: #0f1324, shade: #d56666, tint: #f38282),
+);
+
+// Azul para texto, contornos e íconos sobre fondo oscuro (el de relleno no alcanza contraste).
+$enlace-oscuro: #8ea2f0;
+// Amarillo legible como texto o ícono sobre fondo claro.
+$advertencia-texto-claro: #6b5a00;
+
+$fondo: #0f1324;
+$tarjeta: #181e36;
+$elevado: #212947;
+$texto: #eef0f8;
+$texto-secundario: #a3a9c2;
+
+@function rgb-lista($c) {
+  @return "#{round(color.channel($c, "red"))}, #{round(color.channel($c, "green"))}, #{round(color.channel($c, "blue"))}";
+}
+
+@mixin colores($mapa) {
+  @each $nombre, $c in $mapa {
+    --ion-color-#{$nombre}: #{map.get($c, base)};
+    --ion-color-#{$nombre}-rgb: #{rgb-lista(map.get($c, base))};
+    --ion-color-#{$nombre}-contrast: #{map.get($c, contraste)};
+    --ion-color-#{$nombre}-contrast-rgb: #{rgb-lista(map.get($c, contraste))};
+    --ion-color-#{$nombre}-shade: #{map.get($c, shade)};
+    --ion-color-#{$nombre}-tint: #{map.get($c, tint)};
+  }
+}
+
+:root body {
+  @include colores($claro);
+
+  --ion-card-background: #ffffff;
+  --str-texto-secundario: #5f6368;
+
+  // Estados de las mantenciones en el calendario
+  --str-cal-propuesto: #{map.get(map.get($claro, warning), base)};
+  --str-cal-confirmado: var(--ion-color-success);
+  --str-cal-reprogramado: var(--ion-color-tertiary);
+  --str-cal-cancelado: var(--ion-color-danger);
+
+  // El gris por defecto de las notas no alcanza contraste
+  ion-note:not(.ion-color) {
+    color: var(--str-texto-secundario);
+  }
+
+  // Barra superior
+  ion-header ion-toolbar {
+    --ion-toolbar-background: #{$azul};
+    --ion-toolbar-color: #ffffff;
+    --background: #{$azul};
+    --color: #ffffff;
+
+    ion-button {
+      --color: #ffffff;
+      color: #ffffff;
+    }
+  }
+}
+
+// Ionic fija --ion-color-base con !important en .ion-color-*
+@media (prefers-color-scheme: light) {
+  :root body {
+    ion-chip.ion-color-warning,
+    ion-icon.ion-color-warning,
+    ion-text.ion-color-warning,
+    ion-button.button-outline.ion-color-warning,
+    ion-button.button-clear.ion-color-warning {
+      --ion-color-base: #{$advertencia-texto-claro} !important;
+      --ion-color-shade: #{$advertencia-texto-claro} !important;
+      color: #{$advertencia-texto-claro};
+    }
+
+    ion-chip.ion-color-warning {
+      background: rgba(var(--ion-color-warning-rgb), 0.2);
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root body {
+    @include colores($oscuro);
+
+    --ion-background-color: #{$fondo};
+    --ion-background-color-rgb: #{rgb-lista($fondo)};
+    --ion-text-color: #{$texto};
+    --ion-text-color-rgb: #{rgb-lista($texto)};
+
+    // Escalas intermedias que usan los componentes de Ionic
+    @for $i from 1 through 19 {
+      $n: $i * 50;
+      --ion-background-color-step-#{$n}: #{color.mix($texto, $fondo, $i * 5%)};
+      --ion-color-step-#{$n}: #{color.mix($texto, $fondo, $i * 5%)};
+      --ion-text-color-step-#{$n}: #{color.mix($fondo, $texto, $i * 5%)};
+    }
+    --ion-text-color-step-400: #{$texto-secundario};
+    --str-texto-secundario: #{$texto-secundario};
+
+    --ion-item-background: #{$tarjeta};
+    --ion-card-background: #{$tarjeta};
+    --ion-overlay-background-color: #{$elevado};
+    --ion-tab-bar-background: #{$tarjeta};
+    --ion-border-color: #2c3557;
+
+    color: #{$texto};
+    background: #{$fondo};
+
+    ion-header ion-toolbar {
+      --ion-toolbar-background: #{$azul};
+      --background: #{$azul};
+    }
+
+    a {
+      color: #{$enlace-oscuro};
+    }
+
+    ion-button.button-outline:not(.ion-color),
+    ion-button.button-clear:not(.ion-color) {
+      --color: #{$enlace-oscuro};
+      --border-color: #{$enlace-oscuro};
+    }
+
+    ion-button.button-outline.ion-color-primary,
+    ion-button.button-clear.ion-color-primary,
+    ion-chip.ion-color-primary,
+    ion-icon.ion-color-primary,
+    ion-text.ion-color-primary {
+      --ion-color-base: #{$enlace-oscuro} !important;
+      --ion-color-shade: #{$enlace-oscuro} !important;
+      color: #{$enlace-oscuro};
+    }
+
+    ion-input,
+    ion-select,
+    ion-textarea {
+      --highlight-color-focused: #{$enlace-oscuro};
+    }
+
+    .alert-button,
+    .alert-radio-button[aria-checked="true"] .alert-radio-label {
+      color: #{$enlace-oscuro};
+    }
+  }
+
+  // Ionic fija el fondo de las ventanas emergentes en el propio modal
+  html:root body ion-modal {
+    --ion-background-color: #{$elevado};
+    --ion-background-color-rgb: #{rgb-lista($elevado)};
+    --ion-item-background: #{$elevado};
+    --ion-card-background: #{$elevado};
+    --ion-toolbar-background: #{$azul};
+  }
+}
+
+// El calendario tiene texto blanco fijo y colores pensados solo para oscuro
+:root body {
+  .cal-month-view,
+  .cal-week-view {
+    .cal-event {
+      color: var(--ion-text-color, #1a1a1a) !important;
+    }
+
+    .cal-month-view .cal-today,
+    .cal-today {
+      background-color: rgba(var(--ion-color-primary-rgb), 0.15) !important;
+    }
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root body {
+    .cal-month-view,
+    .cal-week-view {
+      background-color: #ffffff !important;
+
+      .cal-header,
+      .cal-days,
+      .cal-day-headers,
+      .cal-cell,
+      .cal-day-cell,
+      .cal-hour,
+      .cal-hour-segment {
+        background-color: #ffffff;
+        color: #1a1a1a !important;
+        border-color: rgba(0, 0, 0, 0.1) !important;
+      }
+
+      .cal-day-number,
+      .cal-header b,
+      .cal-header span {
+        color: #1a1a1a !important;
+      }
+
+      .cal-today {
+        background-color: rgba(var(--ion-color-primary-rgb), 0.12) !important;
+      }
+    }
+  }
+}
