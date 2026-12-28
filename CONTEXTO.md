@@ -13,7 +13,7 @@
 | angular-calendar | Latest | Vista calendario en Agenda de Mantenciones |
 | date-fns | Latest | Utilidades de fecha requeridas por angular-calendar |
 
-**Versión actual:** `1.7.0`
+**Versión actual:** `1.8.0`
 **Compatibilidad backend:** `1.5.0`
 
 ---

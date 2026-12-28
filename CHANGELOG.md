@@ -2,11 +2,18 @@
 
 ## [Unreleased]
 
+---
+
+## [1.8.0] — 2026-12-28
+
 ### Changed
 - La aplicación usa los colores de Rucaray en modo claro y oscuro: barra superior azul marino, botones, estados y avisos con la paleta del logo, fondos azulados en modo oscuro y el reporte descargable de tickets en el mismo azul.
 
 ### Fixed
 - El calendario de mantenciones se ve claro cuando el dispositivo está en modo claro.
+
+### Compatibility
+- Probado con Backend `1.6.0`.
 
 ---
 
@@ -258,6 +265,7 @@
 
 | Frontend | Backend | Estado | Fecha | Notas |
 |---|---|---|---|---|
+| 1.8.0 | 1.6.0 | ✅ Compatible | 2026-12-28 | Tema Rucaray |
 | 1.7.0 | 1.6.0 | ✅ Compatible | 2026-12-23 | Release Administración |
 | 1.6.0 | 1.5.0 | ✅ Compatible | 2026-07-08 | Release Asignación y Colaboración |
 | 1.5.0 | 1.4.0 | ✅ Compatible | 2026-06-18 | Release Gestión y Búsqueda |
