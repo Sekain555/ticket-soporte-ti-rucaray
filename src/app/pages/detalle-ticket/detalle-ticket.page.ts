@@ -309,13 +309,13 @@ export class DetalleTicketPage implements OnInit {
     <div style="font-family: Arial, sans-serif; color: #1a1a1a; padding: 32px; max-width: 800px; margin: 0 auto;">
 
       <!-- Cabecera -->
-      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1a56db; padding-bottom: 16px; margin-bottom: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #0A1E5A; padding-bottom: 16px; margin-bottom: 24px;">
         <div>
           <img src="assets/stickers/rucaray-logo.png" style="height: 72px;" alt="Rucaray" />
         </div>
         <div style="text-align: right;">
           <p style="margin: 0; font-size: 11px; color: #6b7280;">SOPORTE TI — RUCARAY</p>
-          <h1 style="margin: 4px 0 0; font-size: 18px; color: #1a56db;">Reporte de Ticket #${this.ticket.id_ticket}</h1>
+          <h1 style="margin: 4px 0 0; font-size: 18px; color: #0A1E5A;">Reporte de Ticket #${this.ticket.id_ticket}</h1>
         </div>
       </div>
 

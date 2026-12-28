@@ -21,7 +21,7 @@
 
   &.active {
     background: var(--ion-color-primary) !important;
-    color: #fff !important;
+    color: var(--ion-color-primary-contrast) !important;
   }
 }
 .switch-pill {

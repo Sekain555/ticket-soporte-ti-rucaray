@@ -27,13 +27,5 @@ export class PanelPrincipalPage implements OnInit {
     }
 
     this.nombreUsuario = this.authService.getNombre() || '';
-
-    this.aplicarTema();
-  }
-
-  aplicarTema() {
-    const tema = localStorage.getItem('tema') || 'theme-default';
-    document.body.classList.remove('theme-default', 'theme-especial');
-    document.body.classList.add(tema);
   }
 }

@@ -31,10 +31,10 @@ export class AgendaMantenimientoPage implements OnInit {
 
   // Colores por estado para el calendario
   private readonly COLORES: Record<string, { primary: string; secondary: string }> = {
-    propuesto:    { primary: '#f0a500', secondary: '#fde8b0' },
-    confirmado:   { primary: '#2dd36f', secondary: '#c8f5dc' },
-    reprogramado: { primary: '#5260ff', secondary: '#d6d9ff' },
-    cancelado:    { primary: '#eb445a', secondary: '#fdd8dd' },
+    propuesto:    { primary: 'var(--str-cal-propuesto, #f0a500)', secondary: '#fde8b0' },
+    confirmado:   { primary: 'var(--str-cal-confirmado, #2dd36f)', secondary: '#c8f5dc' },
+    reprogramado: { primary: 'var(--str-cal-reprogramado, #5260ff)', secondary: '#d6d9ff' },
+    cancelado:    { primary: 'var(--str-cal-cancelado, #eb445a)', secondary: '#fdd8dd' },
   };
 
   constructor(

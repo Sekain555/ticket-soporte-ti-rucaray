@@ -164,6 +164,23 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 
 ---
 
+## Tema Rucaray
+
+Colores tomados del logo, transversales a los sistemas de Rucaray. Se definen en `src/theme/variables.scss`. El modo oscuro sigue la configuración del dispositivo.
+
+| Uso | Claro | Oscuro |
+|---|---|---|
+| Fondo / tarjetas / ventanas emergentes | blanco | `#0F1324` / `#181E36` / `#212947` |
+| Texto / texto secundario | negro / `#5F6368` | `#EEF0F8` / `#A3A9C2` |
+| Barra superior | `#0A1E5A` | `#0A1E5A` |
+| Acción principal (`primary`), texto blanco | `#0A1E5A` | `#4C6CD6` |
+| Enlaces y contornos | `#0A1E5A` | `#8EA2F0` |
+| Éxito (`success`) | `#157A3B`, texto blanco | `#4CC27A`, texto `#0F1324` |
+| Advertencia (`warning`), texto oscuro | `#F8D80A` (como texto o ícono: `#6B5A00`) | `#F8D80A` |
+| Peligro (`danger`) | `#C62828`, texto blanco | `#F27474`, texto `#0F1324` |
+
+En pantallas nuevas se usan las variables de Ionic (`--ion-color-*`) o el atributo `color`, sin colores fijos. Las clases `.ion-color-*` de Ionic fijan `--ion-color-base` con `!important`.
+
 ## Convenciones de UI
 
 - **Filtros** — fuera de card, directamente sobre el contenido (patrón "Mis tickets")
