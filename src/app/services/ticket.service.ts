@@ -82,7 +82,16 @@ export class TicketService {
   }
 
   obtenerTicketPorId(id_ticket: string): Observable<any> {
-    return this.http.get(`${environment.apiBaseUrl}/tickets/${id_ticket}`);
+    const token = this.authService.getToken();
+    if (!token) throw new Error('Usuario no autenticado');
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+    });
+
+    return this.http.get(`${environment.apiBaseUrl}/tickets/${id_ticket}`, {
+      headers,
+    });
   }
 
   // Obtener feed de un ticket
