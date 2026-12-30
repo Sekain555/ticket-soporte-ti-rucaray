@@ -33,6 +33,11 @@ const routes: Routes = [
           import('./jornada/jornada.module').then((m) => m.JornadaPageModule),
       },
       {
+        path: 'tokens',
+        loadChildren: () =>
+          import('./tokens/tokens.module').then((m) => m.TokensPageModule),
+      },
+      {
         path: 'auditoria',
         loadChildren: () =>
           import('./auditoria/auditoria.module').then(

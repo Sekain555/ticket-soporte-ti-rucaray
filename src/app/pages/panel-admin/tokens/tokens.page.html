@@ -1,0 +1,68 @@
+<ion-grid>
+  <ion-row class="ion-align-items-center">
+    <ion-col>
+      <p class="nota">Accesos de solo lectura del asistente. Para generar uno nuevo se usa el comando del repositorio del MCP.</p>
+    </ion-col>
+    <ion-col size="auto">
+      <ion-button size="small" fill="outline" (click)="cargar()" [disabled]="cargando">
+        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+        Actualizar
+      </ion-button>
+    </ion-col>
+  </ion-row>
+
+  <ion-row *ngIf="tokens.length === 0 && !cargando">
+    <ion-col class="ion-text-center"><p>Aún no se ha generado ningún token.</p></ion-col>
+  </ion-row>
+
+  <ion-row>
+    <ion-col size="12">
+      <ion-card *ngFor="let t of tokens" class="token">
+        <ion-card-content>
+          <p class="titulo">
+            {{ t.nombre }} {{ t.apellido }} · {{ t.origen }}
+            <ion-badge [color]="color(t.estado)">{{ t.estado }}</ion-badge>
+          </p>
+          <p class="aviso" *ngIf="t.por_vencer">
+            <ion-icon name="warning-outline"></ion-icon>
+            Vence en {{ t.dias_restantes }} {{ t.dias_restantes === 1 ? 'día' : 'días' }}
+          </p>
+          <p class="meta">Alcance: {{ t.alcance }}</p>
+          <p class="meta">
+            Creado {{ t.fecha_creacion | date: 'dd/MM/yyyy HH:mm' }} · vence
+            {{ t.fecha_expiracion | date: 'dd/MM/yyyy HH:mm' }}
+          </p>
+          <p class="meta">
+            Último uso: {{ t.ultimo_uso ? (t.ultimo_uso | date: 'dd/MM/yyyy HH:mm') : 'sin uso' }}
+          </p>
+
+          <ion-button size="small" fill="outline" (click)="alternarUsos(t)">
+            {{ idAbierto === t.id_token ? 'Ocultar consultas' : 'Ver consultas' }}
+          </ion-button>
+          <ion-button size="small" fill="outline" color="danger" *ngIf="t.estado === 'activo'" (click)="confirmarAnulacion(t)">
+            Anular
+          </ion-button>
+
+          <div class="usos" *ngIf="idAbierto === t.id_token">
+            <p class="meta" *ngIf="usos.length === 0 && !cargandoUsos">Sin consultas registradas.</p>
+            <div class="uso" *ngFor="let u of usos">
+              <p class="ruta">{{ u.ruta }}</p>
+              <p class="meta">
+                {{ u.fecha | date: 'dd/MM/yyyy HH:mm:ss' }}
+                <span *ngIf="u.id_ticket"> · ticket #{{ u.id_ticket }}</span>
+                ·
+                <ion-text [color]="u.codigo < 400 ? 'success' : 'danger'">
+                  {{ u.codigo < 400 ? 'respondida' : 'rechazada' }} ({{ u.codigo }})
+                </ion-text>
+              </p>
+            </div>
+            <ion-spinner *ngIf="cargandoUsos" name="dots"></ion-spinner>
+            <ion-button size="small" fill="clear" *ngIf="hayMasUsos && !cargandoUsos" (click)="cargarUsos()">
+              Cargar más
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+</ion-grid>

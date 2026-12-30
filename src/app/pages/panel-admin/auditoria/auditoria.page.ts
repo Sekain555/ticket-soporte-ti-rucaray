@@ -25,6 +25,8 @@ export class AuditoriaPage implements OnInit {
     cambiar_turno_noche: 'Cambió el turno de noche',
     agregar_feriado: 'Agregó un feriado',
     quitar_feriado: 'Quitó un feriado',
+    emitir_token: 'Generó un token del asistente',
+    revocar_token: 'Anuló un token del asistente',
   };
 
   registros: any[] = [];

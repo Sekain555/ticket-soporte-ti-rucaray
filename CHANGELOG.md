@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Pestaña «Tokens» en el panel de administración (solo admin): estado y vencimiento de cada acceso del asistente, sus consultas y un botón para anularlo.
+
 ---
 
 ## [1.8.1] — 2026-12-30

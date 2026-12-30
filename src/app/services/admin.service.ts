@@ -122,6 +122,29 @@ export class AdminService {
     });
   }
 
+  // --- Tokens del asistente ---
+  listarTokens(): Observable<any> {
+    return this.http.get(`${environment.apiBaseUrl}/tokens`, {
+      headers: this.getHeaders(),
+    });
+  }
+
+  listarUsosToken(id_token: number, limit = 50, offset = 0): Observable<any> {
+    const params = new HttpParams()
+      .set('limit', String(limit))
+      .set('offset', String(offset));
+    return this.http.get(`${environment.apiBaseUrl}/tokens/${id_token}/usos`, {
+      headers: this.getHeaders(),
+      params,
+    });
+  }
+
+  anularToken(id_token: number): Observable<any> {
+    return this.http.delete(`${environment.apiBaseUrl}/tokens/${id_token}`, {
+      headers: this.getHeaders(),
+    });
+  }
+
   // --- Catálogo tipos de dispositivo ---
   listarTiposDispositivo(soloActivos = false): Observable<any> {
     let params = new HttpParams();
