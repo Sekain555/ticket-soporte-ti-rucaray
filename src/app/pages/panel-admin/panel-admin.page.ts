@@ -41,6 +41,7 @@ export class PanelAdminPage implements OnInit {
     if (url.includes('/sla')) this.seccionActiva = 'sla';
     else if (url.includes('/tipos-dispositivo')) this.seccionActiva = 'tipos-dispositivo';
     else if (url.includes('/auditoria')) this.seccionActiva = 'auditoria';
+    else if (url.includes('/tokens')) this.seccionActiva = 'tokens';
     else if (url.includes('/jornada')) this.seccionActiva = 'jornada';
     else this.seccionActiva = 'usuarios';
   }

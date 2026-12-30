@@ -51,6 +51,14 @@
             Auditoría
           </button>
           <button
+            *ngIf="esAdmin"
+            class="pill-btn"
+            [class.active]="seccionActiva === 'tokens'"
+            (click)="irA('tokens')"
+          >
+            Tokens
+          </button>
+          <button
             class="pill-btn"
             [class.active]="seccionActiva === 'jornada'"
             (click)="irA('jornada')"

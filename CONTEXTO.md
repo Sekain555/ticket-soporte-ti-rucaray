@@ -48,7 +48,7 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 | `/listado-dispositivos` | `ListadoDispositivosPage` | ✅ AuthGuard |
 | `/detalle-dispositivo/:id_dispositivo` | `DetalleDispositivoPage` | ✅ AuthGuard |
 | `/perfil` y `/perfil/:id_usuario` | `PerfilPage` | ✅ AuthGuard (`/perfil/:id` solo para admin; otro rol vuelve a `/perfil`) |
-| `/panel-admin` (+ `/usuarios`, `/sla`, `/tipos-dispositivo`, `/auditoria`) | `PanelAdminPage` | ✅ AuthGuard + rol `admin` (la página redirige si no lo es) |
+| `/panel-admin` (+ `/usuarios`, `/sla`, `/tipos-dispositivo`, `/auditoria`, `/tokens`) | `PanelAdminPage` | ✅ AuthGuard + rol `admin` (la página redirige si no lo es) |
 
 ---
 
@@ -145,6 +145,7 @@ Todos los servicios son `providedIn: 'root'` (singletons globales).
 - Auditoría: lista cronológica con "Cargar más"
 - Los selects de tipo de equipo (filtro del listado y edición de detalle) leen el catálogo activo
 
+- Pestaña "Tokens" (`/panel-admin/tokens`): accesos del asistente con dueño, estado, vencimiento y último uso; despliega sus consultas y permite anularlos. No genera tokens
 - Pestaña "Jornada" (`/panel-admin/jornada`): admin y directivo. El directivo ve solo esta pestaña. Sin jornada guardada se propone lunes a viernes 08:00–18:00, que no se aplica hasta pulsar "Guardar"
 - El estado del SLA usa `sla_porcentaje_usado` (horas laborables) cuando el backend lo envía
 
