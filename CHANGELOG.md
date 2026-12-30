@@ -2,8 +2,15 @@
 
 ## [Unreleased]
 
+---
+
+## [1.8.1] — 2026-12-30
+
 ### Security
 - La aplicación envía la sesión al abrir un ticket, como exige el backend.
+
+### Compatibility
+- Probado con Backend `1.7.0`.
 
 ---
 
